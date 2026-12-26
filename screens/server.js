@@ -750,6 +750,11 @@ const post = {
     if (next) { await updates.install(next); setTimeout(() => process.exit(), 1000); }
     return { version: next?.version ?? null };
   },
+  // Settings' Restart button. start.sh starts it again a few seconds later; the whole display can't be restarted without root.
+  async restart() {
+    setTimeout(() => process.exit(), 500);
+    return {};
+  },
   // Pictures sent by the installer, already sized for the screen.
   async photo(config, picture, query) {
     const name = path.basename(query.get('name') ?? '').replace(/[^\w.-]/g, '_');

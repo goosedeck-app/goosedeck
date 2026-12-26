@@ -46,6 +46,13 @@ const settings = (() => {
       fill('#setnote', version ? `Installing version ${version}…` : 'You have the newest version');
     } catch (e) { fill('#setnote', e.message); }
   }
+  // Starts Goosedeck again, then draws the screen afresh once it answers.
+  async function restart() {
+    fill('#setnote', 'Restarting Goosedeck…');
+    try { await send('restart', {}); } catch {}
+    const back = async () => { try { if ((await fetch('/api/health')).ok) return location.reload(); } catch {} setTimeout(back, 2000); };
+    setTimeout(back, 4000);
+  }
   function draw() {
     if (!now || views[current] !== 'settings') return;
     picker.draw($('#themes'), now, change);
@@ -66,7 +73,7 @@ const settings = (() => {
         ['markets', 'stocks', 'Stocks', `${now.stocks.length} beside the clock`]].filter(([app]) => has(app)).map(([, ...row]) => more(...row)),
       line('Nightly updates', updateNote(now.updates), pills(now.autoUpdate, [[true, 'On'], [false, 'Off']], autoUpdate => change({ autoUpdate }))),
       line('Firewall', 'Choose what each app may connect to', firewall()),
-      line('Goosedeck', `Version ${now.version}`, el('div', 'hoursrow', ...(now.updates.ready ? [button('soft', updateNow, 'Check now')] : []), button('soft', () => setup.open(null, now), 'Setup guide'))));
+      line('Goosedeck', `Version ${now.version}`, el('div', 'hoursrow', ...(now.updates.ready ? [button('soft', updateNow, 'Update now')] : []), button('soft', restart, 'Restart Goosedeck'), button('soft', () => setup.open(null, now), 'Setup guide'))));
     $('#homecity').placeholder = `Home city: ${now.city}`;
   }
   search('#homecity', '#homefound', '#options', 'citysearch', p => [p.name, p.where], p => change({ city: [p.name, p.where].filter(Boolean).join(', ') }));

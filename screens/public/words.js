@@ -465,7 +465,9 @@ Nightly updates|Mises à jour nocturnes|Actualizaciones nocturnas|Nocne aktualiz
 Firewall|Pare-feu|Cortafuegos|Zapora sieciowa
 Choose what each app may connect to|Choisissez à quoi chaque application peut se connecter|Elige a qué puede conectarse cada aplicación|Wybierz, z czym może się łączyć każda aplikacja
 Version {0}|Version {0}|Versión {0}|Wersja {0}
-Check now|Vérifier|Buscar ahora|Sprawdź teraz
+Update now|Mettre à jour|Actualizar ahora|Aktualizuj teraz
+Restart Goosedeck|Redémarrer Goosedeck|Reiniciar Goosedeck|Uruchom ponownie Goosedeck
+Restarting Goosedeck…|Redémarrage de Goosedeck…|Reiniciando Goosedeck…|Ponowne uruchamianie Goosedeck…
 Setup guide|Guide de configuration|Guía de configuración|Przewodnik
 Open|Ouvrir|Abrir|Otwórz
 Welcome to Goosedeck|Bienvenue dans Goosedeck|Te damos la bienvenida a Goosedeck|Witaj w Goosedeck
