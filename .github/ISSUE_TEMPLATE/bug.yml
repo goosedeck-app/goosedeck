@@ -1,0 +1,32 @@
+name: Bug report
+description: Something on Goosedeck isn't working right.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting. Please don't include calendar addresses, keys, PINs or photos of your family. Security problems go to hello@goosedeck.app instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: screen
+    attributes:
+      label: Which screen?
+      placeholder: For example Calendar, Music, Settings
+  - type: input
+    id: version
+    attributes:
+      label: Goosedeck version
+      description: Settings shows it.
+      placeholder: For example 1.0.0
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device
+      options:
+        - Echo Show 8 (1st gen)
+        - Something else

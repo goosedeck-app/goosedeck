@@ -1,5 +1,19 @@
 <p align="center"><img src="brand/banner.svg" width="520" alt="Goosedeck"></p>
 
+<p align="center">
+  <a href="https://goosedeck.app"><b>Website</b></a> ·
+  <a href="https://goosedeck.app/install">Install</a> ·
+  <a href="https://goosedeck.app/ideas">Ideas</a> ·
+  <a href="https://goosedeck.app/security">Security</a>
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-AGPL--3.0-8DB8FF" alt="Licence: AGPL-3.0"></a>
+  <img src="https://img.shields.io/badge/device-Echo%20Show%208%20(1st%20gen)-FFC05A" alt="Device: Echo Show 8, 1st gen">
+  <img src="https://img.shields.io/badge/languages-EN%20%C2%B7%20FR%20%C2%B7%20ES%20%C2%B7%20PL-FF6B57" alt="Languages: English, French, Spanish, Polish">
+  <a href="https://github.com/goosedeck-app/goosedeck/issues?q=label%3Aidea"><img src="https://img.shields.io/github/issues/goosedeck-app/goosedeck/idea?label=ideas&color=FFF3DF" alt="Open ideas"></a>
+</p>
+
 **A parent-friendly operating system for your smart display.** Goosedeck replaces the Amazon software on an Echo Show 8, so there's no Alexa and no Amazon shopping built in for kids to open. It puts control back in your home, and the things you want to see at your fingertips.
 
 ![The home screen: a clock, the weather, what's next on the calendar and the markets, over a drawing of Vancouver](docs/screenshots/home.png)
@@ -118,6 +132,6 @@ Found a security problem? Please email hello@goosedeck.app instead of opening a 
 
 ## For developers
 
-`cd screens && npm install && npm start`, then open http://localhost:8088. Releasing, and the checks to run first: [docs/RELEASING.md](docs/RELEASING.md). Website: `node site/build.mjs` writes it to `site/public`, ready for any web host. Ideas and bug reports: [GitHub issues](https://github.com/goosedeck-app/goosedeck/issues).
+`cd screens && npm install && npm start`, then open http://localhost:8088. Releasing, and the checks to run first: [docs/RELEASING.md](docs/RELEASING.md). Website: `node site/build.mjs` writes it to `site/public`, ready for any web host. Ideas and bug reports: [GitHub issues](https://github.com/goosedeck-app/goosedeck/issues). Want to help? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Licence: [AGPL-3.0](LICENSE). You can use, change and share Goosedeck. If you share a changed version, or let other people use one over a network, you have to offer them its code under the same licence. Other people's work: [THIRD-PARTY.md](THIRD-PARTY.md).
