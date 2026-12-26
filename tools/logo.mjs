@@ -1,5 +1,5 @@
 // Draws the Goosedeck logo everywhere it's used: node tools/logo.mjs
-// Writes brand/*.svg, the icon in screens/public, and the opening in screens/public/index.html.
+// Writes docs/brand/*.svg, the icon in screens/public, and the opening in screens/public/index.html.
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
@@ -28,10 +28,10 @@ const NAME = '-8 -100 544 134', MARK = '-24 -100 108 108';
 const svg = (box, inside, label = 'role="img" aria-label="Goosedeck"') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" ${label}>${inside}</svg>\n`;
 const icon = svg('0 0 100 100', `<rect width="100" height="100" rx="22" fill="${NIGHT}"/><g transform="translate(26.5 79) scale(.74)">${d}</g>`);
 const save = (file, text) => writeFileSync(path.join(root, file), text);
-save('brand/logo.svg', svg(MARK, d));
-save('brand/wordmark.svg', svg(NAME, letters + at(d)));
-save('brand/banner.svg', svg('-68 -150 664 234', `<rect x="-68" y="-150" width="664" height="234" rx="28" fill="${NIGHT}"/>${letters}${at(d)}`)); // readable on a white page too
-save('brand/icon.svg', icon);
+save('docs/brand/logo.svg', svg(MARK, d));
+save('docs/brand/wordmark.svg', svg(NAME, letters + at(d)));
+save('docs/brand/banner.svg', svg('-68 -150 664 234', `<rect x="-68" y="-150" width="664" height="234" rx="28" fill="${NIGHT}"/>${letters}${at(d)}`)); // readable on a white page too
+save('docs/brand/icon.svg', icon);
 save('screens/public/icon.svg', icon);
 
 // The opening is made of separate pieces, because the display can slide and fade those smoothly while the screens load.

@@ -3,3 +3,4 @@ dist/
 screens/data/
 *.log
 signing-key*
+site/public/

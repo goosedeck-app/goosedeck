@@ -38,7 +38,7 @@ await cp(path.join(root, 'installer'), kit, { recursive: true });
 await cp(path.join(root, 'echo'), path.join(kit, 'echo'), { recursive: true });
 await cp(path.join(dist, file), path.join(kit, 'goosedeck.tar.gz'));
 await writeFile(path.join(kit, 'version.txt'), version);
-for (const f of ['LICENSE', 'THIRD-PARTY.md', 'TERMS.md', 'README.md', 'docs']) await cp(path.join(root, f), path.join(kit, f), { recursive: true, filter: p => path.basename(p) !== 'screenshots' }); // the pictures are only for the web page
+for (const f of ['LICENSE', 'THIRD-PARTY.md', 'TERMS.md', 'README.md', 'docs']) await cp(path.join(root, f), path.join(kit, f), { recursive: true, filter: p => !['screenshots', 'brand'].includes(path.basename(p)) }); // the pictures and logos are only for the web page
 tar(`goosedeck-installer-${version}.tar.gz`, work, [path.basename(kit)]);
 await rm(app, { recursive: true });
 console.log(`Built version ${version} in dist/`);

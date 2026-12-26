@@ -1,4 +1,4 @@
-<p align="center"><img src="brand/banner.svg" width="520" alt="Goosedeck"></p>
+<p align="center"><img src="docs/brand/banner.svg" width="520" alt="Goosedeck"></p>
 
 <p align="center">
   <a href="https://goosedeck.app"><b>Website</b></a> ·

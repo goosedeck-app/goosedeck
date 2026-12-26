@@ -49,12 +49,12 @@ for (const f of readdirSync(join(SRC, 'shots'))) copyFileSync(join(SRC, 'shots',
 // Every file in css/ and js/ goes into one stylesheet and one script, in order of name. Files starting with "old" are left out.
 for (const [dir, out] of [['css', 'style.css'], ['js', 'site.js']]) writeFileSync(join(OUT, out), readdirSync(join(SRC, dir)).filter(f => !f.startsWith('old')).sort().map(f => readFileSync(join(SRC, dir, f), 'utf8')).join('\n'));
 if (existsSync(join(SRC, 'img'))) for (const f of readdirSync(join(SRC, 'img'))) copyFileSync(join(SRC, 'img', f), join(OUT, f));
-copyFileSync(join(HERE, '../brand/icon.svg'), join(OUT, 'icon.svg'));
-copyFileSync(join(HERE, '../brand/icon.png'), join(OUT, 'icon.png'));
+copyFileSync(join(HERE, '../docs/brand/icon.svg'), join(OUT, 'icon.svg'));
+copyFileSync(join(HERE, '../docs/brand/icon.png'), join(OUT, 'icon.png'));
 if (existsSync(join(SRC, 'card.jpg'))) copyFileSync(join(SRC, 'card.jpg'), join(OUT, 'card.jpg'));
 writeFileSync(join(OUT, 'places.js'), `const PLACES = ${JSON.stringify(Object.fromEntries(places.map(({ id, ...p }) => [id, p])))};\n`);
 
-const wordmark = readFileSync(join(HERE, '../brand/wordmark.svg'), 'utf8');
+const wordmark = readFileSync(join(HERE, '../docs/brand/wordmark.svg'), 'utf8');
 const shot = (name, alt, extra = '') => `<img class="screen" src="shots/${name}.webp" width="1920" height="1200" alt="${alt}"${extra || ' loading="lazy"'}>`;
 const parts = {
   places: options, canada: count('canada'), usa: count('usa'), europe: count('europe'), pop: count('pop'), all: places.length, scenes: places.reduce((s, p) => s + p.scenes.length, 0),
