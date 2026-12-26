@@ -4,7 +4,7 @@ Goosedeck keeps a family's details on their own display, so we take security pro
 
 ## Reporting a problem
 
-Please **don't open a public issue** for a security problem. Email **hello@goosedeck.app** instead, with:
+Please **don't open a public issue** for a security problem. Instead, [report it privately on GitHub](https://github.com/goosedeck-app/goosedeck/security/advisories/new) or email **hello@goosedeck.app**, with:
 
 - what you found, and what someone could do with it
 - the steps to see it happen, if you have them
