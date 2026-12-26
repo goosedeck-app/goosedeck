@@ -18,5 +18,5 @@
   "mic": false,
   "aloud": true,
   "autoUpdate": true,
-  "updateUrl": ""
+  "updateUrl": "https://github.com/goosedeck-app/goosedeck/releases/latest/download/"
 }

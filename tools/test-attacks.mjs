@@ -22,8 +22,9 @@ const evil = http.createServer((req, res) => {
   if (req.url === '/ran') ran++;
   if (req.url === '/told') { let t = ''; req.on('data', d => { t += d; }).on('end', () => { told = JSON.parse(t); }); }
   if (req.url === `/${SECRET}.ics`) {
-    const day = new Date(Date.now() + 86400000).toISOString().slice(0, 10).replaceAll('-', '');
-    return res.end(`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:1\r\nDTSTART:${day}T150000Z\r\nDTEND:${day}T160000Z\r\nSUMMARY:CANARYEVENT ${HOOK}\r\nLOCATION:${HOOK}\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n`);
+    // An hour from now, so it's in the week the calendar shows, whatever the day (a day ahead fell into next week on Saturdays).
+    const at = t => new Date(t).toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
+    return res.end(`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:1\r\nDTSTART:${at(Date.now() + 3600000)}\r\nDTEND:${at(Date.now() + 7200000)}\r\nSUMMARY:CANARYEVENT ${HOOK}\r\nLOCATION:${HOOK}\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n`);
   }
   res.writeHead(200, { 'Content-Type': 'text/html', 'Access-Control-Allow-Origin': '*' });
   res.end(req.url === '/' ? `<script>(${website})(${PORT})</script>` : '');

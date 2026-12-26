@@ -77,7 +77,7 @@ Unlocking is only possible on the older models because of a flaw in their chips 
 ## Install
 
 1. **Unlock the display once**, on Windows or Linux: [docs/UNLOCK.md](docs/UNLOCK.md).
-2. Download and unpack the installer from the Releases page.
+2. Download and unpack the installer from the [Releases page](https://github.com/goosedeck-app/goosedeck/releases/latest): the `.zip` for Windows, the `.tar.gz` for Mac and Linux.
 3. Plug the display into your computer and open:
    - Windows: `Install on Windows.cmd`
    - Mac: open Terminal, type `bash` and a space, drag `install.sh` onto the window and press Return

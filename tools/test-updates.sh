@@ -7,10 +7,10 @@ export PORT=18090 HOME=$work/home GOOSEDECK_HOME=$work/home/goosedeck
 W=$GOOSEDECK_HOME
 mkdir -p "$HOME/.termux/boot" "$W/releases" "$W/data" "$work/src" "$work/site"
 # The biggest package is mostly files the release leaves out, so they aren't copied either.
-tar cf - -C "$root" --exclude='sdk/src' --exclude='sdk/*.ts' --exclude='sdk/*.mts' --exclude='sdk/*.map' screens echo installer docs LICENSE THIRD-PARTY.md README.md | tar xf - -C "$work/src"
+tar cf - -C "$root" --exclude='sdk/src' --exclude='sdk/*.ts' --exclude='sdk/*.mts' --exclude='sdk/*.map' screens echo installer docs LICENSE THIRD-PARTY.md TERMS.md README.md | tar xf - -C "$work/src"
 mkdir "$work/src/tools" && cp "$root"/tools/*.mjs "$work/src/tools/"; cd "$work/src"
 node tools/new-key.mjs "$work/key.pem" >/dev/null
-sed -i 's#"updateUrl": ""#"updateUrl": "http://127.0.0.1:18091/"#' screens/defaults.json
+sed -i 's#"updateUrl": "[^"]*"#"updateUrl": "http://127.0.0.1:18091/"#' screens/defaults.json
 build() { sed -i "s/\"version\": \".*\"/\"version\": \"$1\"/" screens/package.json; node tools/release.mjs "$work/key.pem" >/dev/null && cp dist/*.tar.gz dist/latest.json* "$work/site/"; }
 api() { curl -s -m 8 -H 'content-type: application/json' ${2:+-d "$2"} "http://127.0.0.1:$PORT/api/$1"; }
 version() { api health | sed 's/.*:"\(.*\)"}/\1/'; }

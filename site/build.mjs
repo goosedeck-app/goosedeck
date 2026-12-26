@@ -6,7 +6,7 @@ import { join } from 'node:path';
 // Fill these in when they exist. While one is empty, the site says so instead of showing a dead link.
 // Cloudflare builds the site from GitHub, and names the commit it built so you can tell which version is live.
 const BUILT = process.env.CF_PAGES_COMMIT_SHA ? `\n<meta name="build" content="${process.env.CF_PAGES_COMMIT_SHA.slice(0, 7)}">` : '';
-const SITE = { url: 'https://goosedeck.app', download: '', source: 'https://github.com/goosedeck-app/goosedeck', contact: 'mailto:hello@goosedeck.app' };
+const SITE = { url: 'https://goosedeck.app', download: 'https://github.com/goosedeck-app/goosedeck/releases/latest', source: 'https://github.com/goosedeck-app/goosedeck', contact: 'mailto:hello@goosedeck.app' };
 
 const HERE = import.meta.dirname, SRC = join(HERE, 'src'), OUT = process.env.SITE_OUT || join(HERE, 'public'), ART = join(HERE, '../screens/public');
 rmSync(OUT, { recursive: true, force: true });
