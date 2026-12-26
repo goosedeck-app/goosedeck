@@ -1,0 +1,22 @@
+{
+  "setup": false,
+  "city": "",
+  "units": "celsius",
+  "theme": "",
+  "scheme": "",
+  "language": "en",
+  "sceneMinutes": 2,
+  "idleMinutes": 10,
+  "photoSeconds": 20,
+  "night": ["22:00", "07:00"],
+  "players": ["Player 1", "Player 2", "Guest"],
+  "leagues": ["NHL", "NBA", "NFL", "MLB"],
+  "teams": {},
+  "stocks": [{ "symbol": "SPY" }, { "symbol": "QQQ" }, { "symbol": "DIA" }, { "symbol": "BTC-USD", "news": "Bitcoin" }],
+  "calendarUrl": "",
+  "hidden": ["tivimate", "iptv"],
+  "mic": false,
+  "aloud": true,
+  "autoUpdate": true,
+  "updateUrl": ""
+}

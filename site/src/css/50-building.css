@@ -1,0 +1,96 @@
+/* The building at night. Every window is a place. Wide screens: two towers with a courtyard between them, where the display
+   stands. Smaller screens: one long street that scrolls sideways under the display. */
+@property --by-sky{syntax:"<color>";inherits:true;initial-value:#101826}
+.building{--w:54px;--h:66px;--wall:#1A1F2B;--wall2:#151A24;--by-sky:var(--deep);position:relative;padding-block:calc(var(--gap)/2) 0;transition:--by-sky .9s;
+background:linear-gradient(var(--ink),color-mix(in srgb,var(--by-sky) 55%,var(--ink)) 30%,var(--by-sky) 96%)}
+.by-plan{display:grid;grid-template-columns:minmax(0,1fr)}
+.by-say,.by-show,.by-desk{margin-inline:var(--pad)}
+.by-say p{margin:22px 0 0}
+.by-show{margin-top:36px}
+.by-place{display:flex;align-items:center;gap:14px;margin-top:20px;color:var(--soft)}
+.by-place select{flex:1;min-height:52px;padding:0 44px 0 18px;border:1px solid var(--line);border-radius:12px;font:500 20px/1.2 Roboto,"Segoe UI",sans-serif;letter-spacing:-.01em;color:#fff;cursor:pointer;-webkit-appearance:none;appearance:none;
+background:rgba(7,9,14,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9.500l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/22px}
+.by-place select:hover{border-color:var(--accent)}.by-place option,.by-place optgroup{background:var(--sheet);color:#fff}
+.by-said{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.by-said.wrong{position:static;width:auto;height:auto;clip-path:none;white-space:normal;margin-top:12px;color:var(--lamp)}
+
+/* The street */
+.by-block{display:flex;align-items:flex-end;gap:14px;margin-top:26px;padding:34px var(--pad) 0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;background:linear-gradient(transparent calc(100% - 45px),#0B0E14 0)}
+.by-block::-webkit-scrollbar{display:none}
+.by-tower{flex:none;display:flex;align-items:flex-end;gap:14px}
+.by-home{position:relative;display:grid;grid-template-columns:repeat(var(--street),var(--w));grid-auto-rows:var(--h);padding-bottom:45px}
+.by-sign{position:absolute;bottom:0;left:0;right:0;height:45px;display:flex;align-items:center;font-size:15px;color:var(--soft);white-space:nowrap}
+.by-sign b{position:sticky;left:0;font-weight:400;color:inherit}
+.by-door{display:none}
+
+/* A window, with the piece of wall around it */
+.by-win{grid-area:var(--sr)/var(--sc);position:relative;margin:0;padding:5px 6px 11px;border:0;background:var(--wall);box-shadow:0 0 0 .5px var(--wall);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.by-home[data-kind=usa] .by-win,.by-home[data-kind=pop] .by-win{background:var(--wall2);box-shadow:0 0 0 .5px var(--wall2)}
+.by-pane{position:relative;display:block;height:100%;overflow:hidden;border-radius:2px;background:linear-gradient(180deg,#0A0D14,#10151F 60%,#171C27);box-shadow:0 0 0 1.5px #06080C;transition:transform .35s var(--ease),box-shadow .35s}
+.by-pane::before{content:"";position:absolute;inset:0;background:linear-gradient(200deg,rgba(255,201,138,.32),rgba(255,201,138,.05) 70%);opacity:calc(var(--dusk)*var(--dusk)*.7)}
+.by-win::before{content:"";position:absolute;left:3px;right:3px;bottom:6px;height:3px;border-radius:1px;background:#2A3140;transition:background .6s}
+[data-shape=a] .by-pane{border-radius:50% 50% 2px 2px / 40% 40% 2px 2px}
+[data-shape=t] .by-pane{border-radius:9px 9px 2px 2px}
+.by-pane::after{content:"";position:absolute;inset:0;background:linear-gradient(#06080C,#06080C) 50% 0/1.5px 100% no-repeat}
+[data-shape=a] .by-pane::after{background:linear-gradient(#06080C,#06080C) 0 40%/100% 1.5px no-repeat}
+[data-shape=t] .by-pane::after{background:linear-gradient(#06080C,#06080C) 50% 100%/1.5px 70% no-repeat,linear-gradient(#06080C,#06080C) 0 30%/100% 1.5px no-repeat}
+.by-pane canvas{position:absolute;inset:0;width:100%;height:100%;animation:by-lit .9s var(--ease)}
+@keyframes by-lit{from{opacity:0}}
+.by-win.lit::before{background:#7A6650}
+.by-win:hover .by-pane{box-shadow:0 0 0 2px var(--cream)}
+.by-win:focus-visible{outline:0;z-index:3}.by-win:focus-visible .by-pane{box-shadow:0 0 0 2px var(--ink),0 0 0 5px var(--lamp)}
+.by-win[aria-pressed=true]{z-index:2}
+.by-win[aria-pressed=true] .by-pane{transform:scale(1.14);box-shadow:0 0 0 2.5px var(--accent),0 0 34px 6px color-mix(in srgb,var(--accent) 60%,transparent)}
+.by-win[aria-pressed=true] .by-pane::after{opacity:0}
+.by-win[aria-pressed=true]:focus-visible .by-pane{box-shadow:0 0 0 2.5px var(--accent),0 0 0 5px var(--ink),0 0 0 8px var(--lamp)}
+/* The name of the window under the pointer or the focus */
+.by-tip{position:absolute;left:50%;bottom:calc(100% + 3px);z-index:1;transform:translateX(calc(-50% + var(--nudge,0px)));padding:6px 11px;border-radius:8px;background:var(--cream);color:#14213A;font:500 14.5px/1.25 Roboto,"Segoe UI",sans-serif;white-space:nowrap;pointer-events:none}
+.by-win:has(.by-tip){z-index:4}
+/* Roof edge, wherever there is nothing above */
+.by-win.s-roof::after{content:"";position:absolute;left:-3px;right:-3px;top:-6px;height:6px;background:#2A3140;border-top:1px solid #48526A;pointer-events:none}
+
+.by-desk{display:grid;gap:22px;margin-top:0;padding-block:34px calc(var(--gap)/2);position:relative}
+.by-desk::before{content:"";position:absolute;inset:0 calc(var(--pad)*-1);background:#0B0E14}
+.by-desk fieldset{position:relative;margin:0;padding:0;border:0}.by-desk legend{padding:0;margin-bottom:8px;font-size:15px;color:var(--soft)}
+.by-keys{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:6px}
+.by-keys button{min-height:46px;padding:6px 8px;border:1px solid var(--line);border-radius:11px;background:rgba(7,9,14,.5);color:var(--soft);font:400 15px/1.2 Roboto,"Segoe UI",sans-serif;cursor:pointer;text-wrap:balance;transition:background .25s,color .25s,border-color .25s}
+.by-keys button:hover{color:#fff;border-color:var(--dim)}
+.by-keys [aria-pressed=true],.by-keys [aria-pressed=true]:hover{background:var(--accent);border-color:var(--accent);color:var(--ink);font-weight:500}
+.by-wheel button{font-size:14px}.by-wheel i{display:block;width:20px;height:20px;margin:2px auto 6px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(7,9,14,.6)}
+@media(max-width:1239px){.by-wheel button{padding-inline:2px;font-size:clamp(12px,3.4vw,13.5px)}}
+@media(max-width:560px){.by-keys[data-set=scene]{grid-auto-flow:row}.by-wheel{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:680px) and (max-width:1239px){
+.by-plan{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:32px}.by-say,.by-block{grid-column:1/-1}
+.by-show{margin-right:0}.by-desk{grid-area:2/2;margin:36px var(--pad) 0 0;padding:0;align-content:space-between;gap:12px}.by-desk::before{display:none}
+.by-wheel{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* The two towers */
+@media(min-width:1240px){
+.building{--w:52px;--h:67px;--side:max(24px,calc((100vw - 1560px)/2));padding-bottom:0}
+.by-plan{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto 1fr;column-gap:clamp(24px,3vw,56px);padding-inline:var(--side);position:relative}
+.by-block{display:contents}
+/* The back of the courtyard, which joins the towers into one building */
+.by-plan::before{content:"";grid-area:2/2/-1/3;margin:190px calc(clamp(24px,3vw,56px)*-1) 0;background:linear-gradient(#121722,#0C1018);border-top:6px solid #212735;box-shadow:0 -1px #39425A}
+.by-tower{display:block;grid-area:1/1/-1/2;align-self:end;position:relative}.by-tower+.by-tower{grid-column:3}
+.by-home{grid-template-columns:repeat(7,var(--w));padding:0}
+.by-home+.by-home{padding-top:38px;background:var(--wall2)}.by-tower+.by-tower .by-home+.by-home{background:var(--wall)}
+.by-win{grid-area:var(--tr)/var(--tc)}
+.by-win.s-roof::after{content:none}.by-win.t-roof::after{content:"";position:absolute;left:-3px;right:-3px;top:-6px;height:6px;background:#2A3140;border-top:1px solid #48526A;pointer-events:none}
+.by-home+.by-home .by-win.t-roof::after{content:none}
+.by-sign{bottom:auto;right:auto;height:38px;top:0;left:12px;font-size:16px;color:var(--cream)}
+.by-home+.by-home .by-sign{left:-4px;right:-4px;padding-left:16px;background:#212735;border-block:1px solid #39425A;height:34px}
+.by-home[data-kind=canada] .by-sign{top:calc(var(--h) - 40px);left:0}.by-home[data-kind=pop] .by-sign{top:calc(var(--h) - 40px);left:0}
+.by-say,.by-show,.by-desk{grid-column:2;margin-inline:0;z-index:1}
+.by-say h2{font-size:clamp(36px,3.3vw,52px)}.by-say p{font-size:16.5px;line-height:1.5;margin-top:16px}
+.by-show{grid-row:2;margin-top:26px}.by-say{grid-row:1}.by-desk{grid-row:3}.by-desk{margin-top:16px;padding-block:0 40px;gap:12px;align-content:start}.by-desk::before{display:none}
+.by-desk legend{margin-bottom:5px;font-size:14px}.by-wheel{display:flex;gap:5px}.by-wheel button{flex:1 1 auto;padding-inline:5px;font-size:clamp(12px,.92vw,14px)}
+.by-place{margin-top:16px}
+.building::after{content:"";display:block;height:56px;background:linear-gradient(#2A3140 0 2px,#0B0E14 2px,var(--ink))}
+.by-door{display:block;position:relative;grid-area:6/4/span 2/span 1;background:inherit}
+.by-home[data-kind=usa] .by-door{grid-area:7/3/span 2/span 3}
+.by-door svg{position:absolute;left:50%;top:calc(100% - 172px);width:138px;height:138px;transform:translateX(-50%)}
+.by-home[data-kind=usa] .by-door{background:radial-gradient(90px 110px at 50% 62%,rgba(255,201,138,.2),transparent)}.by-home[data-kind=usa] .by-door i{inset:auto calc(50% - 46px) 0;height:64px;border-radius:3px 3px 0 0}
+.by-door i{position:absolute;inset:22px 7px 0;border-radius:50% 50% 0 0 / 22% 22% 0 0;background:linear-gradient(90deg,transparent calc(50% - 1px),#06080C 0 calc(50% + 1px),transparent 0),linear-gradient(#FFDDAE,#C98A4B 45%,#5A3A22);box-shadow:0 0 0 2px #06080C,0 0 40px rgba(255,201,138,.25)}
+}
+@media(min-width:1400px){.building{--w:56px;--h:72px}}
+@media(min-width:1640px){.building{--w:62px;--h:78px}}

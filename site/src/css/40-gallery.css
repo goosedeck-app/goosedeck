@@ -1,0 +1,93 @@
+/* The gallery: real screens, large. A crop is given in the shot's own pixels: --x --y --w --h. */
+.gal{padding-block:calc(var(--gap)/2);--night:#14213A}
+.gal-head{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);align-items:end;gap:24px 48px;margin-bottom:clamp(40px,5vw,72px)}
+.gal-head h2{font-size:clamp(36px,5vw,72px);letter-spacing:-.035em;max-width:13em}.gal-head p{margin:0}
+.gal-hang{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(56px,6vw,88px) clamp(20px,2.2vw,32px)}
+.gal-item{position:relative}
+.gal-item h3{font-size:clamp(26px,2.3vw,34px);letter-spacing:-.022em;margin-bottom:10px}
+.gal-item .gal-say p{margin:0;max-width:34ch}
+.gal-item h3 a{text-decoration:none}.gal-item h3 a::before{content:"";position:absolute;inset:0;z-index:1;border-radius:26px}
+.gal-item h3 a:focus-visible{outline:0}.gal-item h3 a:focus-visible::before{outline:2px solid var(--lamp);outline-offset:4px}
+.gal-item h3 a::after{content:"";display:inline-block;width:.34em;height:.34em;margin-left:.38em;vertical-align:.14em;border:solid;border-width:.075em .075em 0 0;transform:rotate(45deg);transition:transform .35s var(--ease)}
+.gal-item:hover h3 a::after{transform:translateX(.16em) rotate(45deg)}
+.gal-crop{--x:0;--y:0;--w:1920;--h:1200;position:relative;overflow:hidden;aspect-ratio:var(--w)/var(--h);border-radius:var(--r);background:var(--sheet)}
+.gal-crop .screen{position:absolute;max-width:none;border:0;border-radius:0;width:calc(1920/var(--w)*100%);left:calc(var(--x)/var(--w)*-100%);top:calc(var(--y)/var(--h)*-100%)}
+.gal-item:not(.gal-card)>.gal-crop+.gal-say{padding-top:24px}
+.gal-card{border-radius:26px;overflow:hidden;--in:clamp(26px,3.2vw,48px)}
+.gal-card .gal-say{padding:var(--in)}
+.gal-calendar,.gal-sports,.gal-type{color:var(--night)}
+.gal-calendar :is(p,a),.gal-sports :is(p,a),.gal-type :is(p,a),.gal-play :is(p,a){color:var(--night)}
+
+/* Calendar: the week runs off the bottom of a lamplit page. */
+.gal-calendar{grid-column:1/-1;background:var(--cream);display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr)}
+.gal-calendar .gal-say{padding-right:8px;align-self:end}.gal-calendar h3{font-size:clamp(36px,4vw,60px);letter-spacing:-.035em;margin-bottom:16px}
+.gal-calendar .gal-crop{--h:985;margin:var(--in) var(--in) 0 var(--in);border-radius:var(--r) var(--r) 0 0}
+
+.gal-weather{grid-column:span 8}
+/* Sports: the score in an arched window. */
+.gal-sports{grid-column:span 4;background:var(--coral);display:flex;flex-direction:column}
+.gal-pane{margin:20px 20px 0;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding-top:19%;background:linear-gradient(#4A2F66,#3E2759 45%,#2E1D48)}
+.gal-sports .gal-crop{--x:52;--y:100;--w:1172;--h:392;width:100%;border-radius:0;background:none;-webkit-mask:linear-gradient(transparent,#000 9% 92%,transparent);mask:linear-gradient(transparent,#000 9% 92%,transparent)}
+.gal-sports .gal-stats{--x:49;--y:719;--w:579;--h:392;width:auto;margin:14px 9% 0;-webkit-mask:none;mask:none;border-radius:14px 14px 0 0}
+.gal-sports .gal-say{padding-top:26px}
+
+/* Family is tall; stocks and learning stack beside it. */
+.gal-family{grid-column:6/-1;grid-row:3/span 2;background:var(--bg);display:flex;flex-direction:column;justify-content:space-between;transition:background .6s}
+.gal-family .gal-crop{--x:646;--y:24;--w:1246;--h:1010;margin:0 0 0 var(--in);border-radius:var(--r) 0 0 0;background:none}
+.gal-stocks,.gal-learn{grid-column:1/span 5}.gal-stocks{grid-row:3}.gal-learn{grid-row:4}
+.gal-stocks .gal-crop{--w:1274;--h:634}.gal-learn .gal-crop{--w:1366;--h:752}
+
+/* Play: daylight, edge to edge. */
+.gal-play{margin-top:clamp(72px,9vw,130px);--night:#14213A}
+.gal-play .gal-crop{--x:52;--y:180;--w:1812;--h:810;border-radius:0}
+.gal-play .gal-say{position:absolute;top:27%;inset-inline:var(--pad);text-align:center}.gal-play .gal-say p{margin-inline:auto}
+.gal-play h3{font-size:clamp(34px,5vw,76px);letter-spacing:-.04em;line-height:1}.gal-play h3 a::before{border-radius:0}.gal-play .gal-say p{font-size:clamp(18px,1.5vw,22px)}
+.gal-play h3 a:focus-visible::before{outline:3px solid var(--night);outline-offset:-8px}
+.gal-paint{margin-top:-4vw;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px}.gal-paint .gal-say{order:-1;align-self:end}
+.gal-paint .gal-crop{--y:30;--h:1010;box-shadow:0 0 0 8px var(--ink)}
+
+/* From the phone. */
+.gal-phones{margin-top:clamp(72px,8vw,120px)}
+.gal-photos{grid-column:span 8;background:var(--high);transition:background .6s;padding-bottom:22px}
+.gal-photos .gal-say{padding-bottom:30px}
+.gal-pair{position:relative;padding:0 var(--in) 0 calc(var(--in) + 96px)}
+.gal-idle{width:100%;height:auto;border-radius:var(--r);border:9px solid #0B0D12;background:var(--deep)}
+.gal-phone{position:absolute;z-index:2;left:var(--in);bottom:-26px;width:212px;padding:20px 12px 14px;border-radius:30px;background:#0B0D12;border:1px solid rgba(255,255,255,.22);text-align:center}
+.gal-phone b{display:block;font-size:16px;font-weight:500;margin-bottom:12px}.gal-phone span{display:block;font-size:14px;color:var(--soft);margin-top:10px}
+.gal-picks{display:grid;grid-template-columns:1fr 1fr;gap:6px;min-height:264px}
+.gal-picks button{position:relative;padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--sheet);cursor:pointer;height:84px}
+.gal-picks canvas{width:100%;height:100%;object-fit:cover}
+.gal-picks [aria-pressed=true]::after{content:"";position:absolute;inset:0;border:3px solid var(--lamp);border-radius:10px}
+.gal-note{margin:22px var(--in) 0 calc(var(--in) + 236px);font-size:14px;line-height:1.45}
+.gal-type{grid-column:span 4;background:var(--lamp);display:flex;flex-direction:column}
+.gal-field{margin:auto var(--in) 22px;padding:15px 18px;border-radius:14px;background:#fff;font-size:21px;line-height:1.3;box-shadow:0 0 0 2px var(--night)}
+.gal-field i{display:inline-block;width:2px;height:1.1em;margin-left:3px;vertical-align:-.18em;background:var(--night)}
+.gal-type .gal-crop{--x:36;--y:36;--w:606;--h:690;margin:0 var(--in);border-radius:var(--r) var(--r) 0 0}
+/* More screens, after the phones. */
+.gal-more{margin-top:clamp(72px,8vw,120px)}
+.gal-claude,.gal-chart{grid-column:span 7}.gal-music,.gal-teams{grid-column:span 5}
+.gal-music .gal-crop{--x:20;--y:0;--w:1066;--h:1010}.gal-teams .gal-crop{--x:20;--y:130;--w:1240;--h:920}
+@media(hover:hover){.gal-crop .screen{transition:transform .8s var(--ease)}.gal-item:hover>.gal-crop .screen{transform:scale(1.012)}}
+
+@media(max-width:1000px){
+.gal-calendar{grid-template-columns:1fr}.gal-calendar .gal-crop{margin-top:0}.gal-calendar .gal-say{padding-bottom:28px}
+.gal-weather,.gal-sports,.gal-family,.gal-photos,.gal-type{grid-column:1/-1;grid-row:auto}
+.gal-sports{display:grid;grid-template-columns:7fr 5fr;align-items:end}.gal-pane{margin-bottom:0;border-radius:50% 50% 0 0/38% 38% 0 0}
+.gal-stocks,.gal-learn{grid-column:span 6;grid-row:auto}
+.gal-type{display:grid;grid-template-columns:1fr 1fr;align-items:end}.gal-type .gal-say{grid-area:1/1}.gal-type .gal-field{grid-area:2/1}.gal-type .gal-crop{grid-area:1/2/3/3;margin:var(--in) var(--in) 0 0}
+}
+@media(max-width:640px){
+.gal-head{grid-template-columns:1fr}
+.gal-stocks,.gal-learn,.gal-more>*{grid-column:1/-1}
+.gal-sports,.gal-type{display:flex}.gal-pane{align-self:stretch}.gal-sports .gal-say{order:-1;align-self:start;padding-bottom:0;padding-top:var(--in)}
+.gal-calendar .gal-crop{--x:556;--y:150;--w:806;--h:660;margin-right:0;border-radius:var(--r) 0 0 0}
+.gal-weather .gal-crop{--x:36;--y:36;--w:616;--h:730}
+.gal-stocks .gal-crop{--w:846}.gal-learn .gal-crop{--w:920}
+.gal-family .gal-crop{--w:840;--h:660}
+.gal-play{background:#6EC6F2}.gal-play .gal-say{position:static;padding:40px var(--pad) 28px}.gal-play .gal-crop{--x:52;--y:420;--w:1330;--h:570}
+.gal-play h3 a::before{inset:0}
+.gal-paint{grid-template-columns:1fr;gap:0;margin-top:28px}.gal-paint .gal-say{order:0}.gal-paint .gal-crop{--x:280;--y:220;--w:1420;--h:790}
+.gal-pair{padding:0 var(--in)}.gal-phone{position:static;width:auto;margin-top:14px;border-radius:22px;padding:16px 12px}.gal-picks{grid-template-columns:repeat(3,1fr);min-height:150px}.gal-picks button{height:72px}.gal-note{margin-inline:var(--in)}
+.gal-type .gal-field{margin-top:0;align-self:stretch}.gal-type .gal-crop{align-self:stretch;margin:0 var(--in)}
+}
+@media(scripting:none){.gal-pair,.gal-note{display:none}}

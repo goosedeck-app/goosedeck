@@ -1,0 +1,20 @@
+/* Your details stay home: the logo's deck, with what is kept written on the front card. */
+.keep{padding-block:calc(var(--gap)/2);position:relative;overflow:hidden;--night:#14213A}
+.keep-top{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(48px,7vw,112px);align-items:end}
+.keep{z-index:0} /* keeps the goose behind its card, but in front of the page */
+.keep-window{position:relative;max-width:600px;margin-top:190px}
+.keep-window>.goose,.keep-window::before,.keep-window::after{position:absolute;z-index:-1}
+.keep-window::before,.keep-window::after{content:"";height:50%;border-radius:26px}
+.keep-window::before{inset:-40px 7% auto;background:var(--coral)}.keep-window::after{inset:-20px 3.500% auto;background:var(--lamp)}
+.keep-window>.goose{right:13%;bottom:calc(100% - 12px);width:112px}
+.keep-window ul{padding:clamp(18px,2.4vw,34px) clamp(22px,2.8vw,40px);border-radius:28px;background:var(--sky);color:var(--night)}
+.keep-window li{padding:clamp(13px,1.35vw,19px) 0;font-size:clamp(20px,1.9vw,27px);font-weight:500;line-height:1.2;letter-spacing:-.015em}
+.keep-window li+li{border-top:2px solid rgba(20,33,58,.16)}
+.keep-say h2{font-size:clamp(36px,5vw,72px);letter-spacing:-.035em;margin-bottom:24px}.keep-say h3{margin:clamp(32px,3.4vw,52px) 0 8px}
+.keep-out{margin:0 0 22px}.keep-out div{padding:15px 0;border-bottom:1px solid var(--line)}
+.keep-out dt{font-weight:500;font-size:19px;line-height:1.35}.keep-out dd{margin:2px 0 0;color:var(--soft)}
+.keep-say>p:last-child{margin:0}.keep-say>p:last-child a{display:inline-block;padding:10px 0}
+.keep-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(28px,4vw,64px);margin-top:clamp(64px,7vw,110px)}
+.keep-facts h3{margin-bottom:10px}.keep-facts p{margin:0;max-width:38ch}
+@media(max-width:1000px){.keep-top{grid-template-columns:1fr}.keep-window{width:min(100%,560px);margin-inline:auto}}
+@media(max-width:700px){.keep-facts{grid-template-columns:1fr}}

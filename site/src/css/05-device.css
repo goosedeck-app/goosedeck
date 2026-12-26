@@ -1,0 +1,17 @@
+/* The display: an Echo Show 8 drawn in HTML. Everything inside is sized by the glass, so it works at any width. */
+.device{--up:#9FE1CB;--down:#F5C4B3;--edge:rgba(230,240,250,.16);position:relative;padding:3.4% 3% 3.8%;border-radius:3.2% / 5%;background:linear-gradient(160deg,#30343c,#121419 40%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 30px 60px -20px rgba(0,0,0,.7)}
+.device::before{content:"";position:absolute;top:1.5%;right:6%;width:1.1%;aspect-ratio:1;border-radius:50%;background:#46506a}
+.device .glass{position:relative;container-type:inline-size;aspect-ratio:16/10;overflow:hidden;border-radius:1%;background:var(--high);color:#E6F1FB;line-height:1.2;text-align:left;letter-spacing:0}
+.device canvas{position:absolute;inset:0;width:100%;height:100%}
+.device .glass>div{position:absolute}.device small{color:var(--muted);font-size:1.45cqw}.device b{color:inherit}
+.device .face{left:2.4cqw;top:2cqw}.device .clock{font-size:17cqw;font-weight:300;letter-spacing:-.03em;line-height:.95;font-variant-numeric:tabular-nums;text-shadow:0 .2cqw 2cqw rgba(2,10,26,.45)}.device .date{font-size:2.6cqw;color:var(--muted);margin-top:.6cqw}
+.device .tile{background:color-mix(in srgb,var(--panel) 78%,transparent);border:1px solid var(--edge);border-radius:1.8cqw;font-size:1.7cqw}
+.device .tile svg{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.device .sky,.device .next{top:38cqw;height:15.4cqw;width:30cqw;padding:1.2cqw 1.6cqw}.device .sky{left:2.4cqw}.device .next{left:34cqw}
+.device .now{display:flex;align-items:center;gap:1cqw}.device .now svg{width:3.4cqw}.device .now b{font-size:3.4cqw;font-weight:300}.device .now small{display:block}
+.device .days{display:flex;justify-content:space-between;text-align:center;margin-top:.8cqw;padding-top:.7cqw;border-top:1px solid var(--edge);font-size:1.5cqw}.device .days svg{width:2.3cqw;margin:.2cqw auto}
+.device .r{display:flex;justify-content:space-between;align-items:center;gap:1cqw}.device .next .r{padding:.5cqw 0}
+.device .money{right:2.4cqw;top:2.4cqw;width:31cqw;height:51cqw;padding:1.2cqw 1.6cqw;display:flex;flex-direction:column;justify-content:space-between}
+.device .money .r{flex:1;text-align:right}.device .money .r+.r{border-top:1px solid var(--edge)}.device .money .head{flex:none;padding-bottom:.8cqw}.device .money b{width:6cqw;text-align:left;font-weight:500;font-size:1.9cqw}.device .money svg{width:7cqw;stroke:currentColor;stroke-width:1.3}.device .money span{font-size:2cqw}.device .money .head span{font-size:1.8cqw}.device .money span small{display:block}
+.device .up,.device small.up{color:var(--up)}.device .down,.device small.down{color:var(--down)}
+.device .dock{left:50%;transform:translateX(-50%);bottom:1.4cqw;display:flex;gap:.4cqw;padding:.5cqw .7cqw;text-align:center}.device .dock span{width:7.8cqw;padding:.6cqw 0;border-radius:1.5cqw;color:var(--muted);font-size:1.35cqw}.device .dock svg{width:2.3cqw;margin:0 auto .3cqw;stroke:var(--muted)}.device .dock b{font-weight:400}.device .dock .on{background:color-mix(in srgb,var(--accent) 20%,transparent);color:var(--accent)}.device .dock .on svg{stroke:var(--accent)}

@@ -1,0 +1,26 @@
+{
+  "android": {
+    "device": "crown",
+    "version": "18.1-20261101",
+    "file": "lineage-18.1-20261101-UNOFFICIAL-crown.zip",
+    "url": "https://github.com/amazon-oss/releases/releases/download/lineage-18.1-crown-v0.7/lineage-18.1-20261101-UNOFFICIAL-crown.zip",
+    "sha256": "0b8a8071235023ff446b2e93dead15cc33a7db4e263ac9ed467128e6e9ca2934"
+  },
+  "apps": {
+    "kiosk": { "name": "Webview Kiosk", "id": "uk.nktnet.webviewkiosk", "code": 146, "file": "webviewkiosk.apk", "url": "https://github.com/nktnet1/webview-kiosk/releases/download/v0.26.31/WebviewKiosk_v0.26.31.apk", "sha256": "c4e3d1be6ad04c126c210fbf943959d6dc5313bc4b1bf9fd60097a20177ad40f" },
+    "termux": { "name": "Termux", "id": "com.termux", "code": 1002, "file": "termux.apk", "url": "https://f-droid.org/repo/com.termux_1002.apk", "sha256": "e6265a57eb5ca363808488e3b01955958bed93bc0c8a0d281849b363b11027ec" },
+    "boot": { "name": "Termux:Boot", "id": "com.termux.boot", "code": 1000, "file": "termux-boot.apk", "url": "https://f-droid.org/repo/com.termux.boot_1000.apk", "sha256": "6f7cf9b94f539d3efd4af3544ff819947b49395275d8cfa7e5f80de14f3d9cf8" },
+    "firewall": { "name": "Rethink firewall", "id": "com.celzero.bravedns", "code": 70, "optional": true, "file": "rethink.apk", "url": "https://github.com/celzero/rethink-app/releases/download/v0.5.8/rethink-70-armeabi-v7a.apk", "sha256": "fcda300f9e3657519c0505e4cbabe12033065d31442d509ae8fa2aefc99820d9" }
+  },
+  "speech": {
+    "vosk": { "name": "Vosk", "file": "vosk-android-0.3.75.aar", "url": "https://repo1.maven.org/maven2/com/alphacephei/vosk-android/0.3.75/vosk-android-0.3.75.aar", "sha256": "ab2f8b91ac8051561aa325546b35fed9a68b36b8121bac5c6fb927525c4adfad" },
+    "model": { "name": "Vosk small US English model", "file": "vosk-model-small-en-us-0.15.zip", "url": "https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip", "sha256": "30f26242c4eb449f948e42cb302dd7a686cb29a3423a8367f99ff41780942498" },
+    "english": { "name": "RHVoice English", "file": "RHVoice-language-English-v2.17.zip", "url": "https://github.com/RHVoice/English/releases/download/2.17/RHVoice-language-English-v2.17.zip", "sha256": "58313d54b4f698e1349a35f89ee686380053c4e5517c6d621ab27fcd7dc5123e" },
+    "slt": { "name": "RHVoice voice Slt", "file": "RHVoice-voice-English-Slt-4.1.2017.12.nvda-addon", "url": "https://github.com/RHVoice/slt-eng/releases/download/4.1/RHVoice-voice-English-Slt-4.1.2017.12.nvda-addon", "sha256": "cf1b0c975d3ae8167f9d046c9edcd785624ae82e5dd2ad4e79eee4d99c60193c" }
+  },
+  "tools": {
+    "windows": { "url": "https://dl.google.com/android/repository/platform-tools_r36.0.0-win.zip", "sha256": "12c2841f354e92a0eb2fd7bf6f0f9bf8538abce7bd6b060ac8349d6f6a61107c" },
+    "mac": { "url": "https://dl.google.com/android/repository/platform-tools_r36.0.0-darwin.zip", "sha256": "d3e9fa1df3345cf728586908426615a60863d2632f73f1ce14f0f1349ef000fd" },
+    "linux": { "url": "https://dl.google.com/android/repository/platform-tools_r36.0.0-linux.zip", "sha256": "0ead642c943ffe79701fccca8f5f1c69c4ce4f43df2eefee553f6ccb27cbfbe8" }
+  }
+}

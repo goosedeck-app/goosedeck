@@ -1,0 +1,30 @@
+/* What the display does for each person. The grown-ups' column is a tall lit window. */
+#people .intro{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px;margin-bottom:clamp(28px,3.4vw,48px)}
+#people table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;padding:clamp(20px,2.4vw,36px);font-size:17.5px;line-height:1.4}
+#people th,#people td{padding:19px 26px;text-align:left;vertical-align:middle;font-weight:400;color:var(--soft)}
+#people tbody th{padding-left:6px;color:var(--dim)}
+#people tbody :is(th,td){border-top:1px solid var(--line)}
+#people .up{background:var(--sheet);color:#fff}
+#people .views td{padding:0 26px;vertical-align:bottom}
+#people .views .up{padding:0;border-radius:50% 50% 0 0/62% 62% 0 0;overflow:hidden}
+#people canvas{width:62%;height:auto;border-radius:50% 50% 10px 10px/40% 40% 8px 8px;background:linear-gradient(var(--high),var(--deep))}
+#people .views .up canvas{width:100%;border-radius:0;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+#people .names th{padding-block:20px 26px;font-size:clamp(21px,1.9vw,27px);font-weight:450;line-height:1.2;letter-spacing:-.015em;color:#fff}
+#people small{display:block;margin-top:5px;font-size:15.5px;letter-spacing:0;color:var(--dim)}
+#people .up small{color:var(--soft)}
+#people tbody tr:last-child .up{border-radius:0 0 var(--r) var(--r)}
+@media(max-width:1000px){#people table{font-size:16.5px}#people th,#people td{padding-inline:15px}#people .views td{padding-inline:15px}}
+/* Phones: each row's name sits on its own line above the three answers, and the people's names stay in view. */
+@media(max-width:700px){
+#people table,#people tbody{display:block}#people thead{display:contents}
+#people table{margin-inline:-12px;width:auto;padding:12px 8px 8px;font-size:15px;line-height:1.35}
+#people tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#people :is(.views,.names) td:first-child{display:none}
+#people th,#people td{padding:4px 8px 16px;hyphens:auto;overflow-wrap:break-word}
+#people [colspan]{grid-column:span 2}
+#people tbody th{grid-column:1/-1;padding:13px 8px 5px;font-size:14px;background:linear-gradient(90deg,transparent 66.667%,var(--sheet) 0)}
+#people tbody td{border:0}
+#people .views td{padding:0 8px}#people canvas{width:76%}
+#people .names{position:sticky;top:var(--people-top,112px);z-index:2;background:var(--ink)}
+#people .names th{padding:10px 8px 12px;font-size:17px}#people small{margin-top:2px;font-size:14px}
+}

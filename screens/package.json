@@ -1,0 +1,17 @@
+{
+  "name": "goosedeck",
+  "version": "1.0.0",
+  "description": "Goosedeck: family screens for a smart display",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.25.0",
+    "libheif-js": "1.23.7",
+    "node-ical": "0.27.7",
+    "qrcode-generator": "2.0.4"
+  }
+}
