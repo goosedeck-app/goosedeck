@@ -8,6 +8,8 @@ Downloaded by the installer from their makers, not included: Webview Kiosk (AGPL
 
 Amazon, Echo, Spotify, TiviMate, M3UAndroid, Claude, LineageOS and the teams and leagues named here belong to their owners, who have no part in this project.
 
+The French, Spanish and Polish lesson recordings (`screens/public/say-*.mp3`) were made with Piper (github.com/OHF-Voice/piper1-gpl) from three of its voices: French "siwis", trained on the SIWIS French Speech Synthesis Database by the University of Edinburgh and partners (CC BY 4.0, datashare.is.ed.ac.uk/handle/10283/2353), and Spanish "davefx" and Polish "darkman" (CC0). The French recordings are shared under CC BY 4.0 too. `tools/record-words.py` makes them again.
+
 `echo/say` is built from RHVoice 1.18.5 (GPL-3.0) and is under the same licence. Its source is github.com/RHVoice/RHVoice, `echo/say.cpp` and `tools/build-say.sh`.
 
 The website includes the Roboto typeface, © The Roboto Project Authors, under the SIL Open Font License 1.1: openfontlicense.org.
