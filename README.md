@@ -132,6 +132,6 @@ Found a security problem? Please email hello@goosedeck.app instead of opening a 
 
 ## For developers
 
-`cd screens && npm install && npm start`, then open http://localhost:8088. Releasing, and the checks to run first: [docs/RELEASING.md](docs/RELEASING.md). Website: `node site/build.mjs` writes it to `site/public`, ready for any web host. Ideas and bug reports: [GitHub issues](https://github.com/goosedeck-app/goosedeck/issues). Want to help? See [CONTRIBUTING.md](CONTRIBUTING.md).
+`cd screens && npm install && npm start`, then open http://localhost:8088. Releasing, and the checks to run first: [docs/RELEASING.md](docs/RELEASING.md). Website: `node site/build.mjs` writes it to `site/public`, ready for any web host. Every push to `main` rebuilds goosedeck.app automatically. Ideas and bug reports: [GitHub issues](https://github.com/goosedeck-app/goosedeck/issues). Want to help? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Licence: [AGPL-3.0](LICENSE). You can use, change and share Goosedeck. If you share a changed version, or let other people use one over a network, you have to offer them its code under the same licence. Other people's work: [THIRD-PARTY.md](THIRD-PARTY.md).

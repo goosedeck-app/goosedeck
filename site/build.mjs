@@ -4,6 +4,8 @@ import { brotliCompressSync, constants } from 'node:zlib';
 import { join } from 'node:path';
 
 // Fill these in when they exist. While one is empty, the site says so instead of showing a dead link.
+// Cloudflare builds the site from GitHub, and names the commit it built so you can tell which version is live.
+const BUILT = process.env.CF_PAGES_COMMIT_SHA ? `\n<meta name="build" content="${process.env.CF_PAGES_COMMIT_SHA.slice(0, 7)}">` : '';
 const SITE = { url: 'https://goosedeck.app', download: '', source: 'https://github.com/goosedeck-app/goosedeck', contact: 'mailto:hello@goosedeck.app' };
 
 const HERE = import.meta.dirname, SRC = join(HERE, 'src'), OUT = process.env.SITE_OUT || join(HERE, 'public'), ART = join(HERE, '../screens/public');
@@ -71,7 +73,7 @@ for (const page of pages) {
 <html lang="en" style="${Object.entries(colors).map(([k, v]) => `--${k}:${v}`).join(';')}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">${BUILT}
 <title>${title}</title>
 <meta name="description" content="${about}">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${about}"><meta property="og:type" content="website">${url ? `
