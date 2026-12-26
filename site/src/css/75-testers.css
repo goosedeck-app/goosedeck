@@ -3,6 +3,7 @@
 .test-card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px clamp(40px,7vw,112px);align-items:start;padding:clamp(28px,5vw,72px);border-radius:26px;background:var(--lamp);color:#14213A}
 .test-card :is(h2,p,dt,dd){color:inherit}.test-card h2{margin-bottom:22px}.test-card .lead{max-width:32ch}
 .test-card .soon{margin:26px 0 0;max-width:36ch;font-weight:500}
+.test-card .counts{margin:22px 0 0;font-size:.95rem;opacity:.8}
 .test-card .btn{margin-top:28px;background:#14213A;color:#fff}
 .test-card dl{margin:0}.test-card dl div{padding:24px 0;border-top:1px solid rgba(20,33,58,.25)}.test-card dl div:first-child{border:0;padding-top:4px}.test-card dl div:last-child{padding-bottom:0}
 .test-card dt{font-size:clamp(20px,1.7vw,25px);font-weight:500;line-height:1.25;letter-spacing:-.015em}.test-card dd{margin:8px 0 0;max-width:54ch}
