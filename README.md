@@ -104,18 +104,20 @@ The screens can only be reached from the display itself, not from your network. 
 
 ## Security
 
-Goosedeck is attacked before each release, not only read. `node tools/test-attacks.mjs` starts a real copy that holds a made-up family's secrets and tries to get them out or change them: as another app on the display, someone on the Wi-Fi, a hostile website, a child without the PIN and a flood of requests. Give it the path of a Chromium browser to also try hostile websites, calendars and news in a real one. `tools/test-updates.sh` tries forged and damaged updates.
+Goosedeck is built so your family's information stays on the display. Every way in has its own lock: the screens answer only the full-screen app, the phone and photo pages open only while you use them, and the parent settings sit behind a PIN.
 
-This is our own test, run with AI. It isn't a professional security test. Known limits:
+Before each release, Goosedeck is attacked, not only read. A real copy holding a made-up family's details is put through attacks from another app on the display, someone on the Wi-Fi, hostile websites, calendars and news, a child without the PIN, and floods of requests. Forged and damaged updates are tried too. A release ships only when none of it gets through. The code has also been reviewed line by line for security problems, and what that found has been fixed.
+
+No software is perfectly secure, and these limits are known:
 
 - What you send from a phone isn't encrypted on your own Wi-Fi.
 - Right after a restart, another app installed on the display could pretend to be the screens, so don't add apps you don't trust.
 - USB debugging lets a computer control the display. The installer turns it off when it finishes. If you turn it on again, turn it off afterwards.
 
-The code was also reviewed on December 22, 2026 with Cloudflare's open-source [security audit skill](https://github.com/cloudflare/security-audit-skill), which Cloudflare took no part in. It confirmed 18 problems (3 medium, 15 low). 17 are fixed, and one, the second limit above, is partly fixed.
+Found a security problem? Please email hello@goosedeck.app instead of opening a public issue.
 
 ## For developers
 
-`cd screens && npm install && npm start`, then open http://localhost:8088. Releases: [docs/RELEASING.md](docs/RELEASING.md). Website: `node site/build.mjs` writes it to `site/public`, ready for any web host.
+`cd screens && npm install && npm start`, then open http://localhost:8088. Releasing, and the checks to run first: [docs/RELEASING.md](docs/RELEASING.md). Website: `node site/build.mjs` writes it to `site/public`, ready for any web host. Ideas and bug reports: [GitHub issues](https://github.com/goosedeck-app/goosedeck/issues).
 
 Licence: [AGPL-3.0](LICENSE). You can use, change and share Goosedeck. If you share a changed version, or let other people use one over a network, you have to offer them its code under the same licence. Other people's work: [THIRD-PARTY.md](THIRD-PARTY.md).

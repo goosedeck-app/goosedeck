@@ -1,6 +1,6 @@
 /* ---- Ideas: suggest and vote ---- */
 .ideas .idea-wrap{padding-top:0}
-.ideas .idea-demo{max-width:none;margin:0 0 36px;padding:14px 18px;border:1px dashed rgba(255,192,90,.5);border-radius:12px;background:rgba(255,192,90,.07);color:var(--soft);font-size:16px}
+.ideas .idea-note{max-width:none;margin:0 0 36px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--sheet);color:var(--soft);font-size:16px}
 .ideas .idea-grid{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4.4fr);gap:48px;align-items:start}
 .ideas .idea-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;margin-bottom:18px}
 .ideas .idea-tabs{display:inline-flex;padding:4px;border-radius:12px;background:var(--sheet);border:1px solid var(--line)}
@@ -10,7 +10,6 @@
 .ideas .idea-chips button{padding:9px 14px;border:1px solid var(--line);border-radius:999px}.ideas .idea-chips .on{border-color:var(--lamp);color:var(--fg);background:rgba(255,192,90,.1)}
 .ideas .idea-list{display:flex;flex-direction:column;gap:12px}
 .ideas .idea{display:grid;grid-template-columns:72px minmax(0,1fr);gap:20px;padding:20px;border:1px solid var(--line);border-radius:var(--r);background:var(--sheet)}
-.ideas .idea.yours{border-color:rgba(255,192,90,.45)}
 .ideas .idea-vote{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:72px;border:1px solid var(--line);border-radius:14px;background:var(--room);color:var(--soft);font:500 18px/1 Roboto,"Segoe UI",sans-serif;cursor:pointer;transition:background .2s,border-color .2s,transform .15s var(--ease)}
 .ideas .idea-vote:hover{border-color:var(--dim)}.ideas .idea-vote:active{transform:scale(.95)}
 .ideas .idea-vote b{font-weight:600}.ideas .idea-up{font-size:13px}
@@ -27,6 +26,6 @@
 .ideas .idea-form label{display:flex;flex-direction:column;gap:6px;font-size:15px;color:var(--soft)}.ideas .idea-form label i{font-style:normal;color:var(--dim)}
 .ideas .idea-form input,.ideas .idea-form textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--room);color:var(--fg);font:16px/1.4 Roboto,"Segoe UI",sans-serif;resize:vertical}
 .ideas .idea-form input:focus,.ideas .idea-form textarea:focus{outline:none;border-color:var(--lamp)}
-.ideas .idea-said{margin:0;font-size:15px;color:#8FE3A8}.ideas .idea-said:empty{display:none}
 .ideas .idea-how h3{margin-bottom:12px}
 @media (max-width:900px){.ideas .idea-grid{grid-template-columns:1fr}.ideas .idea-side{position:static;order:-1}.ideas .idea{grid-template-columns:60px minmax(0,1fr);gap:14px;padding:16px}.ideas .idea-vote{height:62px}}
+.ideas a.idea-vote{text-decoration:none}.ideas .idea-body h3 a{color:inherit;text-decoration:none}.ideas .idea-body h3 a:hover{text-decoration:underline}

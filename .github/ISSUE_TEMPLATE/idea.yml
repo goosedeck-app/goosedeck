@@ -1,0 +1,14 @@
+name: Idea
+description: Suggest something Goosedeck should do. It shows up on goosedeck.app/ideas, where people vote with a thumbs-up.
+labels: [idea]
+body:
+  - type: markdown
+    attributes:
+      value: One idea at a time works best. Say what you'd like it to do, and who in your family would use it. To vote for an idea that's already here, give it a 👍 instead of opening a new one.
+  - type: textarea
+    id: details
+    attributes:
+      label: A little more
+      description: What would it look like? When would you use it?
+    validations:
+      required: false

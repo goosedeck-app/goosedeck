@@ -646,70 +646,89 @@ Mercury is the closest planet to the Sun. | Which planet is closest to the Sun? 
   }
 }
 
-// The Ideas page, as a demo: made-up ideas, votes and new ideas kept only in this browser. Live, these would come from GitHub Discussions.
+// The Ideas page. Ideas are GitHub issues labelled "idea", and a vote is a thumbs-up on the issue.
+// Status comes from labels (considering, planned, building), or "done" when an issue is closed as completed.
+// Issues closed as not planned, spam included, are left out.
 {
   const board = document.querySelector('#board');
   if (board) {
+    const REPO = 'goosedeck-app/goosedeck', WEB = `https://github.com/${REPO}`;
     const STATUS = { new: 'New', considering: 'Considering', planned: 'Planned', building: 'Being built', done: 'Done' };
-    const DAY = 864e5, now = Date.now();
-    const SEED = [
-      { id: 41, title: 'Make the display a Spotify speaker', details: 'Pick the Echo itself as the speaker in the Music remote, so it plays out loud without a phone.', votes: 128, status: 'building', comments: 23, age: 9 },
-      { id: 37, title: 'Chore chart with photo check-off', details: 'Kids snap a photo of the clean room to tick off the chore and earn points.', votes: 96, status: 'planned', comments: 14, age: 21 },
-      { id: 44, title: 'Bedtime countdown', details: 'A gentle timer on the screen that dims the lights and says goodnight.', votes: 81, status: 'considering', comments: 9, age: 6 },
-      { id: 29, title: 'Weekly meal planner', details: 'Plan dinners for the week and add what’s missing to the shopping list.', votes: 74, status: 'planned', comments: 11, age: 34 },
-      { id: 46, title: 'Read stories aloud', details: 'Picture books that the display reads in a warm voice, page by page.', votes: 63, status: 'considering', comments: 7, age: 3 },
-      { id: 18, title: 'Calendar colours for each person', details: 'Show Mom, Dad and each kid in their own colour.', votes: 58, status: 'done', comments: 6, age: 60 },
-      { id: 39, title: 'Shared photo albums from phones', details: 'Add an album once and new photos show up by themselves.', votes: 52, status: 'considering', comments: 12, age: 15 },
-      { id: 47, title: 'Timers by voice while cooking', details: '“Set a timer for ten minutes” without touching the screen with messy hands.', votes: 33, status: 'new', comments: 2, age: 1 },
-      { id: 22, title: 'French and Spanish lessons for kids', details: 'Short lessons in the Learn side, by age.', votes: 27, status: 'done', comments: 4, age: 48 },
-    ];
-    const saved = (k, d) => { try { return JSON.parse(localStorage[k] ?? 'null') ?? d; } catch { return d; } };
-    const mine = saved('ideas.mine', []), voted = new Set(saved('ideas.voted', []));
-    const keep = () => { localStorage['ideas.mine'] = JSON.stringify(mine); localStorage['ideas.voted'] = JSON.stringify([...voted]); };
-    let sort = 'top', show = 'all';
-    const ago = t => { const d = Math.round((now - t) / DAY); return d < 1 ? 'today' : d === 1 ? 'yesterday' : d < 30 ? `${d} days ago` : `${Math.round(d / 30)} month${d < 45 ? '' : 's'} ago`; };
+    const DAY = 864e5;
+    let ideas = [], sort = 'top', show = 'all';
+    const ago = t => { const d = Math.round((Date.now() - t) / DAY); return d < 1 ? 'today' : d === 1 ? 'yesterday' : d < 30 ? `${d} days ago` : d < 365 ? `${Math.round(d / 30)} month${d < 45 ? '' : 's'} ago` : `${Math.round(d / 365)} year${d < 548 ? '' : 's'} ago`; };
     const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
-    const ideas = () => [...SEED.map(i => ({ ...i, time: now - i.age * DAY })), ...mine];
+    const statusOf = i => i.state === 'closed' ? 'done' : ['building', 'planned', 'considering'].find(s => i.labels.some(l => l.name === s)) ?? 'new';
+    // The idea form puts the details under a heading. Keep plain text only, and not too much of it.
+    const detailsOf = body => {
+      const text = (body ?? '').replace(/^### A little more\s*/m, '').replace(/^_No response_$/m, '').replace(/<!--[\s\S]*?-->/g, '')
+        .replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[#>*_`~]/g, '').replace(/\s+/g, ' ').trim();
+      return text.length > 240 ? `${text.slice(0, 237).trimEnd()}…` : text;
+    };
 
     function draw() {
-      const list = ideas().filter(i => show === 'all' || i.status === show).sort(sort === 'top' ? (a, b) => (b.votes + voted.has(b.id)) - (a.votes + voted.has(a.id)) : (a, b) => b.time - a.time);
+      const list = ideas.filter(i => show === 'all' || i.status === show).sort(sort === 'top' ? (a, b) => b.votes - a.votes || b.time - a.time : (a, b) => b.time - a.time);
       board.replaceChildren(...list.map(i => {
-        const on = voted.has(i.id), li = el('li', `idea${i.yours ? ' yours' : ''}`);
-        const vote = el('button', `idea-vote${on ? ' on' : ''}`);
-        vote.setAttribute('aria-pressed', on);
-        vote.setAttribute('aria-label', `${on ? 'Remove your vote for' : 'Vote for'} ${i.title}`);
-        vote.append(el('span', 'idea-up', '▲'), el('b', '', String(i.votes + on)));
-        vote.onclick = () => { on ? voted.delete(i.id) : voted.add(i.id); keep(); draw(); };
-        const body = el('div', 'idea-body');
-        body.append(el('h3', '', i.title));
+        const li = el('li', 'idea'), vote = el('a', 'idea-vote');
+        vote.href = i.url;
+        vote.target = '_blank';
+        vote.rel = 'noopener';
+        vote.setAttribute('aria-label', `${i.votes} vote${i.votes === 1 ? '' : 's'}. Vote for ${i.title} on GitHub`);
+        vote.append(el('span', 'idea-up', '▲'), el('b', '', String(i.votes)));
+        const body = el('div', 'idea-body'), h = el('h3'), link = el('a', '', i.title);
+        link.href = i.url;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        h.append(link);
+        body.append(h);
         if (i.details) body.append(el('p', '', i.details));
         const meta = el('div', 'idea-meta');
-        meta.append(el('span', `idea-tag ${i.status}`, i.yours ? 'Waiting for review' : STATUS[i.status]), el('span', '', i.yours ? `You · ${ago(i.time)}` : `#${i.id} · ${ago(i.time)}`));
+        meta.append(el('span', `idea-tag ${i.status}`, STATUS[i.status]), el('span', '', `#${i.number} · ${ago(i.time)}`));
         if (i.comments) meta.append(el('span', '', `${i.comments} comment${i.comments === 1 ? '' : 's'}`));
         body.append(meta);
         li.append(vote, body);
         return li;
       }));
-      if (!list.length) board.append(el('li', 'idea-none', 'No ideas here yet.'));
+      if (!list.length) board.append(el('li', 'idea-none', ideas.length ? 'No ideas here yet.' : 'No ideas yet. Be the first to suggest one.'));
     }
+
+    async function load() {
+      board.replaceChildren(el('li', 'idea-none', 'Loading ideas from GitHub…'));
+      try {
+        const found = [];
+        for (let page = 1; page <= 5; page++) {
+          const r = await fetch(`https://api.github.com/repos/${REPO}/issues?labels=idea&state=all&per_page=100&page=${page}`, { headers: { Accept: 'application/vnd.github+json' } });
+          if (!r.ok) throw new Error(r.status);
+          const batch = await r.json();
+          found.push(...batch);
+          if (batch.length < 100) break;
+        }
+        ideas = found.filter(i => !i.pull_request && !(i.state === 'closed' && i.state_reason !== 'completed')).map(i => ({
+          number: i.number, url: i.html_url, title: i.title, details: detailsOf(i.body), votes: i.reactions?.['+1'] ?? 0,
+          comments: i.comments, time: Date.parse(i.created_at), status: statusOf(i),
+        }));
+        draw();
+      } catch {
+        const li = el('li', 'idea-none', 'The ideas couldn’t be loaded right now. ');
+        const a = el('a', '', 'See them on GitHub');
+        a.href = `${WEB}/issues?q=label%3Aidea`;
+        li.append(a);
+        board.replaceChildren(li);
+      }
+    }
+
     document.querySelectorAll('[data-sort]').forEach(b => b.onclick = () => { sort = b.dataset.sort; document.querySelectorAll('[data-sort]').forEach(x => x.setAttribute('aria-selected', x === b)); draw(); });
     document.querySelectorAll('[data-status]').forEach(b => b.onclick = () => { show = b.dataset.status; document.querySelectorAll('[data-status]').forEach(x => x.classList.toggle('on', x === b)); draw(); });
-    const form = document.querySelector('#suggest'), said = form.querySelector('.idea-said');
+    // Suggesting opens GitHub's idea form with what was typed already filled in.
+    const form = document.querySelector('#suggest');
     form.onsubmit = e => {
       e.preventDefault();
       const title = form.elements.title.value.trim(), details = form.elements.details.value.trim();
       if (!title) return;
-      const id = `mine-${Date.now()}`;
-      mine.push({ id, title, details, votes: 0, status: 'new', comments: 0, time: Date.now(), yours: true });
-      voted.add(id);
-      keep();
-      form.reset();
-      said.textContent = 'Thanks! In the demo it’s added here with your vote. Live, a person reads it first, then it shows up for everyone.';
-      sort = 'new'; show = 'all';
-      document.querySelectorAll('[data-sort]').forEach(x => x.setAttribute('aria-selected', x.dataset.sort === 'new'));
-      document.querySelectorAll('[data-status]').forEach(x => x.classList.toggle('on', x.dataset.status === 'all'));
-      draw();
+      const q = new URLSearchParams({ template: 'idea.yml', title });
+      if (details) q.set('details', details);
+      window.open(`${WEB}/issues/new?${q}`, '_blank', 'noopener');
     };
-    draw();
+    load();
   }
 }
